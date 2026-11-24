@@ -16,6 +16,8 @@ public partial class FormPrincipal : Form
     private ResultadoSimulacao? resultadoAtual;
     private ReprodutorPassos? reprodutor;
 
+    private readonly Font fonteNegrito;   // destaca, na comparação, o algoritmo com menos faltas
+
     public FormPrincipal()
     {
         InitializeComponent();
@@ -32,6 +34,10 @@ public partial class FormPrincipal : Form
         // A legenda usa as mesmas cores da tabela.
         lblLegendaFalta.BackColor = CorFalta;
         lblLegendaAcerto.BackColor = CorAcerto;
+
+        fonteNegrito = new Font(dgvComparacao.Font, FontStyle.Bold);
+        FormClosed += (_, _) => fonteNegrito.Dispose();
+        ConfigurarComparacao();
 
         Atualizar();
     }
@@ -52,6 +58,7 @@ public partial class FormPrincipal : Form
             reprodutor = null;
             lblResumo.Text = "";
             lblErros.Text = string.Join(Environment.NewLine, entrada.Erros);
+            LimparComparacao();
             MontarTabela();
             Atualizar();
             return;
@@ -64,6 +71,12 @@ public partial class FormPrincipal : Form
         lblErros.Text = "";
         lblResumo.Text = $"{algoritmo.Nome}: {resultadoAtual.TotalFaltas} faltas e " +
                          $"{resultadoAtual.TotalAcertos} acertos em {entrada.Referencias.Count} referências.";
+
+        // A comparação roda os três algoritmos com a mesma entrada, qualquer que seja o escolhido.
+        PreencherComparacao(
+            Comparador.Comparar(algoritmos, entrada.Referencias, entrada.NumeroQuadros),
+            entrada.Referencias.Count);
+
         MontarTabela();
         Atualizar();
     }
@@ -131,6 +144,7 @@ public partial class FormPrincipal : Form
         var r = reprodutor;
 
         lblPasso.Text = r is null ? "" : $"Passo {r.Visiveis} de {r.Total}";
+        lblContadores.Text = TextoDosContadores();
         btnAnterior.Enabled = r is not null && r.PodeVoltar;
         btnProximo.Enabled = r is not null && r.PodeAvancar;
         btnPlay.Enabled = r is not null;
@@ -221,5 +235,60 @@ public partial class FormPrincipal : Form
     private void dgvPassos_SelectionChanged(object? sender, EventArgs e)
     {
         dgvPassos.ClearSelection();
+    }
+
+    // ---------- Contadores ----------
+
+    // Faltas e acertos só dos passos já revelados (o resumo do topo mostra o total final).
+    private string TextoDosContadores()
+    {
+        if (resultadoAtual is null || reprodutor is null) return "";
+
+        int faltas = resultadoAtual.FaltasAte(reprodutor.Visiveis);
+        int acertos = reprodutor.Visiveis - faltas;
+        string taxa = reprodutor.Visiveis == 0 ? "—" : $"{100.0 * faltas / reprodutor.Visiveis:0}%";
+
+        return $"Faltas: {faltas}   Acertos: {acertos}   Taxa de faltas: {taxa}";
+    }
+
+    // ---------- Comparação ----------
+
+    private void ConfigurarComparacao()
+    {
+        dgvComparacao.Columns.Add("colAlgoritmo", "Algoritmo");
+        dgvComparacao.Columns.Add("colFaltas", "Faltas");
+        dgvComparacao.Columns.Add("colAcertos", "Acertos");
+        dgvComparacao.Columns.Add("colTaxa", "Taxa de faltas");
+
+        int[] larguras = { 110, 80, 80, 130 };
+        for (int i = 0; i < larguras.Length; i++)
+        {
+            dgvComparacao.Columns[i].Width = larguras[i];
+            dgvComparacao.Columns[i].SortMode = DataGridViewColumnSortMode.NotSortable;
+        }
+    }
+
+    private void PreencherComparacao(IReadOnlyList<LinhaComparacao> linhas, int totalReferencias)
+    {
+        dgvComparacao.Rows.Clear();
+        int menorNumeroDeFaltas = linhas.Min(l => l.Faltas);
+
+        foreach (var linha in linhas)
+        {
+            int indice = dgvComparacao.Rows.Add(
+                linha.Algoritmo, linha.Faltas, linha.Acertos, $"{linha.TaxaDeFaltas * 100:0}%");
+
+            if (linha.Faltas == menorNumeroDeFaltas)
+                dgvComparacao.Rows[indice].DefaultCellStyle.Font = fonteNegrito;
+        }
+
+        dgvComparacao.ClearSelection();
+        graficoBarras.Definir(linhas, totalReferencias);   // o eixo vai de 0 até o total de referências
+    }
+
+    private void LimparComparacao()
+    {
+        dgvComparacao.Rows.Clear();
+        graficoBarras.Limpar();
     }
 }

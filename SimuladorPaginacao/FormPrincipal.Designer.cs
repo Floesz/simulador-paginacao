@@ -31,6 +31,8 @@ partial class FormPrincipal
         components = new System.ComponentModel.Container();
         DataGridViewCellStyle estiloCelulas = new DataGridViewCellStyle();
         DataGridViewCellStyle estiloCabecalho = new DataGridViewCellStyle();
+        DataGridViewCellStyle estiloCelulasComparacao = new DataGridViewCellStyle();
+        DataGridViewCellStyle estiloCabecalhoComparacao = new DataGridViewCellStyle();
         lblReferencias = new Label();
         txtReferencias = new TextBox();
         lblQuadros = new Label();
@@ -40,6 +42,8 @@ partial class FormPrincipal
         btnSimular = new Button();
         lblErros = new Label();
         lblResumo = new Label();
+        tabControl = new TabControl();
+        tabPassos = new TabPage();
         btnAnterior = new Button();
         btnProximo = new Button();
         btnPlay = new Button();
@@ -47,10 +51,19 @@ partial class FormPrincipal
         lblPasso = new Label();
         lblLegendaFalta = new Label();
         lblLegendaAcerto = new Label();
+        lblContadores = new Label();
         dgvPassos = new DataGridView();
+        tabComparacao = new TabPage();
+        dgvComparacao = new DataGridView();
+        lblNotaComparacao = new Label();
+        graficoBarras = new GraficoBarras();
         timerPlay = new System.Windows.Forms.Timer(components);
         ((System.ComponentModel.ISupportInitialize)nudQuadros).BeginInit();
+        tabControl.SuspendLayout();
+        tabPassos.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvPassos).BeginInit();
+        tabComparacao.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvComparacao).BeginInit();
         SuspendLayout();
         //
         // lblReferencias
@@ -133,13 +146,43 @@ partial class FormPrincipal
         lblResumo.Size = new Size(868, 28);
         lblResumo.TabIndex = 8;
         //
+        // tabControl
+        //
+        tabControl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+        tabControl.Controls.Add(tabPassos);
+        tabControl.Controls.Add(tabComparacao);
+        tabControl.Location = new Point(16, 224);
+        tabControl.Name = "tabControl";
+        tabControl.SelectedIndex = 0;
+        tabControl.Size = new Size(868, 360);
+        tabControl.TabIndex = 9;
+        //
+        // tabPassos
+        //
+        tabPassos.Controls.Add(dgvPassos);
+        tabPassos.Controls.Add(lblContadores);
+        tabPassos.Controls.Add(lblLegendaAcerto);
+        tabPassos.Controls.Add(lblLegendaFalta);
+        tabPassos.Controls.Add(lblPasso);
+        tabPassos.Controls.Add(btnReset);
+        tabPassos.Controls.Add(btnPlay);
+        tabPassos.Controls.Add(btnProximo);
+        tabPassos.Controls.Add(btnAnterior);
+        tabPassos.Location = new Point(4, 24);
+        tabPassos.Name = "tabPassos";
+        tabPassos.Padding = new Padding(3);
+        tabPassos.Size = new Size(860, 332);
+        tabPassos.TabIndex = 0;
+        tabPassos.Text = "Passo a passo";
+        tabPassos.UseVisualStyleBackColor = true;
+        //
         // btnAnterior
         //
         btnAnterior.Enabled = false;
-        btnAnterior.Location = new Point(16, 224);
+        btnAnterior.Location = new Point(8, 10);
         btnAnterior.Name = "btnAnterior";
         btnAnterior.Size = new Size(100, 30);
-        btnAnterior.TabIndex = 9;
+        btnAnterior.TabIndex = 0;
         btnAnterior.Text = "Anterior";
         btnAnterior.UseVisualStyleBackColor = true;
         btnAnterior.Click += btnAnterior_Click;
@@ -147,10 +190,10 @@ partial class FormPrincipal
         // btnProximo
         //
         btnProximo.Enabled = false;
-        btnProximo.Location = new Point(124, 224);
+        btnProximo.Location = new Point(116, 10);
         btnProximo.Name = "btnProximo";
         btnProximo.Size = new Size(100, 30);
-        btnProximo.TabIndex = 10;
+        btnProximo.TabIndex = 1;
         btnProximo.Text = "Próximo";
         btnProximo.UseVisualStyleBackColor = true;
         btnProximo.Click += btnProximo_Click;
@@ -158,10 +201,10 @@ partial class FormPrincipal
         // btnPlay
         //
         btnPlay.Enabled = false;
-        btnPlay.Location = new Point(232, 224);
+        btnPlay.Location = new Point(224, 10);
         btnPlay.Name = "btnPlay";
         btnPlay.Size = new Size(100, 30);
-        btnPlay.TabIndex = 11;
+        btnPlay.TabIndex = 2;
         btnPlay.Text = "Play";
         btnPlay.UseVisualStyleBackColor = true;
         btnPlay.Click += btnPlay_Click;
@@ -169,10 +212,10 @@ partial class FormPrincipal
         // btnReset
         //
         btnReset.Enabled = false;
-        btnReset.Location = new Point(340, 224);
+        btnReset.Location = new Point(332, 10);
         btnReset.Name = "btnReset";
         btnReset.Size = new Size(100, 30);
-        btnReset.TabIndex = 12;
+        btnReset.TabIndex = 3;
         btnReset.Text = "Reset";
         btnReset.UseVisualStyleBackColor = true;
         btnReset.Click += btnReset_Click;
@@ -180,29 +223,38 @@ partial class FormPrincipal
         // lblPasso
         //
         lblPasso.AutoSize = true;
-        lblPasso.Location = new Point(460, 231);
+        lblPasso.Location = new Point(452, 17);
         lblPasso.Name = "lblPasso";
-        lblPasso.TabIndex = 13;
+        lblPasso.TabIndex = 4;
         //
         // lblLegendaFalta
         //
+        lblLegendaFalta.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         lblLegendaFalta.BackColor = Color.FromArgb(255, 205, 205);
-        lblLegendaFalta.Location = new Point(716, 228);
+        lblLegendaFalta.Location = new Point(684, 13);
         lblLegendaFalta.Name = "lblLegendaFalta";
         lblLegendaFalta.Size = new Size(80, 24);
-        lblLegendaFalta.TabIndex = 14;
+        lblLegendaFalta.TabIndex = 5;
         lblLegendaFalta.Text = "Falta";
         lblLegendaFalta.TextAlign = ContentAlignment.MiddleCenter;
         //
         // lblLegendaAcerto
         //
+        lblLegendaAcerto.Anchor = AnchorStyles.Top | AnchorStyles.Right;
         lblLegendaAcerto.BackColor = Color.FromArgb(200, 240, 200);
-        lblLegendaAcerto.Location = new Point(804, 228);
+        lblLegendaAcerto.Location = new Point(772, 13);
         lblLegendaAcerto.Name = "lblLegendaAcerto";
         lblLegendaAcerto.Size = new Size(80, 24);
-        lblLegendaAcerto.TabIndex = 15;
+        lblLegendaAcerto.TabIndex = 6;
         lblLegendaAcerto.Text = "Acerto";
         lblLegendaAcerto.TextAlign = ContentAlignment.MiddleCenter;
+        //
+        // lblContadores
+        //
+        lblContadores.AutoSize = true;
+        lblContadores.Location = new Point(8, 50);
+        lblContadores.Name = "lblContadores";
+        lblContadores.TabIndex = 7;
         //
         // dgvPassos
         //
@@ -218,17 +270,71 @@ partial class FormPrincipal
         dgvPassos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
         estiloCelulas.Alignment = DataGridViewContentAlignment.MiddleCenter;
         dgvPassos.DefaultCellStyle = estiloCelulas;
-        dgvPassos.Location = new Point(16, 268);
+        dgvPassos.Location = new Point(8, 78);
         dgvPassos.MultiSelect = false;
         dgvPassos.Name = "dgvPassos";
         dgvPassos.ReadOnly = true;
         dgvPassos.RowHeadersWidth = 130;
         dgvPassos.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
         dgvPassos.RowTemplate.Height = 26;
-        dgvPassos.Size = new Size(868, 316);
-        dgvPassos.TabIndex = 16;
+        dgvPassos.Size = new Size(844, 246);
+        dgvPassos.TabIndex = 8;
         dgvPassos.TabStop = false;
         dgvPassos.SelectionChanged += dgvPassos_SelectionChanged;
+        //
+        // tabComparacao
+        //
+        tabComparacao.Controls.Add(graficoBarras);
+        tabComparacao.Controls.Add(lblNotaComparacao);
+        tabComparacao.Controls.Add(dgvComparacao);
+        tabComparacao.Location = new Point(4, 24);
+        tabComparacao.Name = "tabComparacao";
+        tabComparacao.Padding = new Padding(3);
+        tabComparacao.Size = new Size(860, 332);
+        tabComparacao.TabIndex = 1;
+        tabComparacao.Text = "Comparação";
+        tabComparacao.UseVisualStyleBackColor = true;
+        //
+        // dgvComparacao
+        //
+        dgvComparacao.AllowUserToAddRows = false;
+        dgvComparacao.AllowUserToDeleteRows = false;
+        dgvComparacao.AllowUserToResizeColumns = false;
+        dgvComparacao.AllowUserToResizeRows = false;
+        dgvComparacao.BackgroundColor = Color.White;
+        estiloCabecalhoComparacao.Alignment = DataGridViewContentAlignment.MiddleCenter;
+        dgvComparacao.ColumnHeadersDefaultCellStyle = estiloCabecalhoComparacao;
+        dgvComparacao.ColumnHeadersHeight = 28;
+        dgvComparacao.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+        estiloCelulasComparacao.Alignment = DataGridViewContentAlignment.MiddleCenter;
+        estiloCelulasComparacao.SelectionBackColor = Color.White;
+        estiloCelulasComparacao.SelectionForeColor = Color.Black;
+        dgvComparacao.DefaultCellStyle = estiloCelulasComparacao;
+        dgvComparacao.Location = new Point(8, 12);
+        dgvComparacao.MultiSelect = false;
+        dgvComparacao.Name = "dgvComparacao";
+        dgvComparacao.ReadOnly = true;
+        dgvComparacao.RowHeadersVisible = false;
+        dgvComparacao.RowTemplate.Height = 28;
+        dgvComparacao.Size = new Size(420, 120);
+        dgvComparacao.TabIndex = 0;
+        dgvComparacao.TabStop = false;
+        //
+        // lblNotaComparacao
+        //
+        lblNotaComparacao.AutoSize = true;
+        lblNotaComparacao.Location = new Point(8, 140);
+        lblNotaComparacao.Name = "lblNotaComparacao";
+        lblNotaComparacao.TabIndex = 1;
+        lblNotaComparacao.Text = "Em negrito: menor número de faltas.";
+        //
+        // graficoBarras
+        //
+        graficoBarras.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        graficoBarras.Location = new Point(448, 12);
+        graficoBarras.Name = "graficoBarras";
+        graficoBarras.Size = new Size(404, 232);
+        graficoBarras.TabIndex = 2;
         //
         // timerPlay
         //
@@ -241,14 +347,7 @@ partial class FormPrincipal
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(900, 600);
-        Controls.Add(dgvPassos);
-        Controls.Add(lblLegendaAcerto);
-        Controls.Add(lblLegendaFalta);
-        Controls.Add(lblPasso);
-        Controls.Add(btnReset);
-        Controls.Add(btnPlay);
-        Controls.Add(btnProximo);
-        Controls.Add(btnAnterior);
+        Controls.Add(tabControl);
         Controls.Add(lblResumo);
         Controls.Add(lblErros);
         Controls.Add(btnSimular);
@@ -263,7 +362,13 @@ partial class FormPrincipal
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Simulador de Memória Virtual e Paginação";
         ((System.ComponentModel.ISupportInitialize)nudQuadros).EndInit();
+        tabControl.ResumeLayout(false);
+        tabPassos.ResumeLayout(false);
+        tabPassos.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)dgvPassos).EndInit();
+        tabComparacao.ResumeLayout(false);
+        tabComparacao.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)dgvComparacao).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
@@ -279,6 +384,8 @@ partial class FormPrincipal
     private Button btnSimular;
     private Label lblErros;
     private Label lblResumo;
+    private TabControl tabControl;
+    private TabPage tabPassos;
     private Button btnAnterior;
     private Button btnProximo;
     private Button btnPlay;
@@ -286,6 +393,11 @@ partial class FormPrincipal
     private Label lblPasso;
     private Label lblLegendaFalta;
     private Label lblLegendaAcerto;
+    private Label lblContadores;
     private DataGridView dgvPassos;
+    private TabPage tabComparacao;
+    private DataGridView dgvComparacao;
+    private Label lblNotaComparacao;
+    private GraficoBarras graficoBarras;
     private System.Windows.Forms.Timer timerPlay;
 }
