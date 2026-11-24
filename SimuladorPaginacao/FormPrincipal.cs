@@ -38,6 +38,7 @@ public partial class FormPrincipal : Form
         fonteNegrito = new Font(dgvComparacao.Font, FontStyle.Bold);
         FormClosed += (_, _) => fonteNegrito.Dispose();
         ConfigurarComparacao();
+        CriarBotoesDeExemplo();
 
         Atualizar();
     }
@@ -235,6 +236,49 @@ public partial class FormPrincipal : Form
     private void dgvPassos_SelectionChanged(object? sender, EventArgs e)
     {
         dgvPassos.ClearSelection();
+    }
+
+    // ---------- Exemplos prontos ----------
+
+    // Um botão por exemplo da lista: acrescentar um exemplo em Exemplos.cs cria o botão sozinho.
+    private void CriarBotoesDeExemplo()
+    {
+        for (int i = 0; i < Exemplos.Todos.Count; i++)
+        {
+            var exemplo = Exemplos.Todos[i];
+            var botao = new Button
+            {
+                Name = $"btnExemplo{i}",
+                Text = exemplo.Nome,
+                // O botão se ajusta ao texto: tamanhos fixos em pixels não acompanham a escala
+                // do formulário (controles criados no código ficam menores que os do designer).
+                AutoSize = true,
+                AutoSizeMode = AutoSizeMode.GrowAndShrink,
+                Padding = new Padding(8, 4, 8, 4),
+                Margin = new Padding(0, 0, 6, 0),
+                UseVisualStyleBackColor = true,
+            };
+            botao.Click += (_, _) => CarregarExemplo(exemplo);
+            pnlExemplos.Controls.Add(botao);
+        }
+    }
+
+    // Preenche a entrada com o exemplo e já simula. O algoritmo escolhido na lista não muda.
+    private void CarregarExemplo(Exemplo exemplo)
+    {
+        txtReferencias.Text = string.Join(",", exemplo.Referencias);
+        nudQuadros.Value = exemplo.Quadros;
+
+        // Depois de preencher, porque mudar a entrada apaga o texto do exemplo (EntradaAlterada).
+        lblExemplo.Text = $"{exemplo.Nome}: {exemplo.Descricao}";
+
+        btnSimular_Click(btnSimular, EventArgs.Empty);
+    }
+
+    // Se a pessoa editar a entrada, o texto do exemplo deixa de valer e some.
+    private void EntradaAlterada(object? sender, EventArgs e)
+    {
+        lblExemplo.Text = "";
     }
 
     // ---------- Contadores ----------

@@ -42,6 +42,9 @@ partial class FormPrincipal
         btnSimular = new Button();
         lblErros = new Label();
         lblResumo = new Label();
+        lblExemplosTitulo = new Label();
+        pnlExemplos = new FlowLayoutPanel();
+        lblExemplo = new Label();
         tabControl = new TabControl();
         tabPassos = new TabPage();
         btnAnterior = new Button();
@@ -82,6 +85,7 @@ partial class FormPrincipal
         txtReferencias.PlaceholderText = "ex.: 7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1";
         txtReferencias.Size = new Size(868, 23);
         txtReferencias.TabIndex = 1;
+        txtReferencias.TextChanged += EntradaAlterada;
         //
         // lblQuadros
         //
@@ -100,6 +104,7 @@ partial class FormPrincipal
         nudQuadros.Size = new Size(100, 23);
         nudQuadros.TabIndex = 3;
         nudQuadros.Value = new decimal(new int[] { 3, 0, 0, 0 });
+        nudQuadros.ValueChanged += EntradaAlterada;
         //
         // lblAlgoritmo
         //
@@ -145,6 +150,22 @@ partial class FormPrincipal
         lblResumo.Name = "lblResumo";
         lblResumo.Size = new Size(868, 28);
         lblResumo.TabIndex = 8;
+        //
+        // lblExemplosTitulo
+        //
+        lblExemplosTitulo.AutoSize = true;
+        lblExemplosTitulo.Location = new Point(470, 84);
+        lblExemplosTitulo.Name = "lblExemplosTitulo";
+        lblExemplosTitulo.TabIndex = 7;
+        lblExemplosTitulo.Text = "Exemplos prontos:";
+        //
+        // pnlExemplos
+        //
+        pnlExemplos.Location = new Point(470, 105);
+        pnlExemplos.Name = "pnlExemplos";
+        pnlExemplos.Size = new Size(414, 32);
+        pnlExemplos.TabIndex = 7;
+        pnlExemplos.WrapContents = false;
         //
         // tabControl
         //
@@ -284,6 +305,7 @@ partial class FormPrincipal
         //
         // tabComparacao
         //
+        tabComparacao.Controls.Add(lblExemplo);
         tabComparacao.Controls.Add(graficoBarras);
         tabComparacao.Controls.Add(lblNotaComparacao);
         tabComparacao.Controls.Add(dgvComparacao);
@@ -328,6 +350,13 @@ partial class FormPrincipal
         lblNotaComparacao.TabIndex = 1;
         lblNotaComparacao.Text = "Em negrito: menor número de faltas.";
         //
+        // lblExemplo
+        //
+        lblExemplo.Location = new Point(8, 172);
+        lblExemplo.Name = "lblExemplo";
+        lblExemplo.Size = new Size(430, 90);
+        lblExemplo.TabIndex = 3;
+        //
         // graficoBarras
         //
         graficoBarras.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -348,6 +377,8 @@ partial class FormPrincipal
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(900, 600);
         Controls.Add(tabControl);
+        Controls.Add(pnlExemplos);
+        Controls.Add(lblExemplosTitulo);
         Controls.Add(lblResumo);
         Controls.Add(lblErros);
         Controls.Add(btnSimular);
@@ -384,6 +415,9 @@ partial class FormPrincipal
     private Button btnSimular;
     private Label lblErros;
     private Label lblResumo;
+    private Label lblExemplosTitulo;
+    private FlowLayoutPanel pnlExemplos;
+    private Label lblExemplo;
     private TabControl tabControl;
     private TabPage tabPassos;
     private Button btnAnterior;
