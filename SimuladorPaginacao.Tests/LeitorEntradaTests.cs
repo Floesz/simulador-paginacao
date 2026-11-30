@@ -54,7 +54,8 @@ public class LeitorEntradaTests
     [InlineData("1", 1)]
     [InlineData("4", 4)]
     [InlineData("7", 7)]
-    public void Aceita_quadros_de_1_a_7(string texto, int esperado)
+    [InlineData("10", 10)]
+    public void Aceita_quadros_de_1_a_10(string texto, int esperado)
     {
         var resultado = LeitorEntrada.Ler("1,2", texto);
 
@@ -63,12 +64,12 @@ public class LeitorEntradaTests
     }
 
     [Fact]
-    public void Aceita_os_limites_de_pagina_0_e_99()
+    public void Aceita_os_limites_de_pagina_0_e_999()
     {
-        var resultado = LeitorEntrada.Ler("0,99", "2");
+        var resultado = LeitorEntrada.Ler("0,999", "2");
 
         Assert.True(resultado.Valido);
-        Assert.Equal(new[] { 0, 99 }, resultado.Referencias);
+        Assert.Equal(new[] { 0, 999 }, resultado.Referencias);
     }
 
     [Fact]
@@ -82,27 +83,27 @@ public class LeitorEntradaTests
     }
 
     [Fact]
-    public void Aceita_exatamente_50_referencias()
+    public void Aceita_exatamente_100_referencias()
     {
-        var texto = string.Join(",", Enumerable.Repeat(1, 50));
+        var texto = string.Join(",", Enumerable.Repeat(1, 100));
 
         var resultado = LeitorEntrada.Ler(texto, "3");
 
         Assert.True(resultado.Valido);
-        Assert.Equal(50, resultado.Referencias.Count);
+        Assert.Equal(100, resultado.Referencias.Count);
     }
 
     // ---------- Referências inválidas ----------
 
     [Fact]
-    public void Rejeita_mais_de_50_referencias()
+    public void Rejeita_mais_de_100_referencias()
     {
-        var texto = string.Join(",", Enumerable.Repeat(1, 51));
+        var texto = string.Join(",", Enumerable.Repeat(1, 101));
 
         var resultado = LeitorEntrada.Ler(texto, "3");
 
         Assert.False(resultado.Valido);
-        Assert.Equal("Informe no máximo 50 referências (você informou 51).", Assert.Single(resultado.Erros));
+        Assert.Equal("Informe no máximo 100 referências (você informou 101).", Assert.Single(resultado.Erros));
     }
 
     [Theory]
@@ -146,12 +147,12 @@ public class LeitorEntradaTests
     }
 
     [Fact]
-    public void Rejeita_pagina_acima_de_99()
+    public void Rejeita_pagina_acima_de_999()
     {
-        var resultado = LeitorEntrada.Ler("100", "3");
+        var resultado = LeitorEntrada.Ler("1000", "3");
 
         Assert.False(resultado.Valido);
-        Assert.Contains("inválidas: 100.", Assert.Single(resultado.Erros));
+        Assert.Contains("inválidas: 1000.", Assert.Single(resultado.Erros));
     }
 
     [Fact]
@@ -177,7 +178,7 @@ public class LeitorEntradaTests
     [Theory]
     [InlineData("")]
     [InlineData("0")]
-    [InlineData("8")]
+    [InlineData("11")]
     [InlineData("-1")]
     [InlineData("abc")]
     [InlineData("2.5")]

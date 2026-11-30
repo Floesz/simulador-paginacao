@@ -6,9 +6,9 @@ namespace SimuladorPaginacao.Modelos;
 public static class LeitorEntrada
 {
     public const int MinQuadros = 1;
-    public const int MaxQuadros = 7;
-    public const int MaxPagina = 99;
-    public const int MaxReferencias = 50;
+    public const int MaxQuadros = 10;
+    public const int MaxPagina = 999;
+    public const int MaxReferencias = 100;
 
     private static readonly char[] Separadores = { ',', ';', ' ', '\t', '\r', '\n' };
 

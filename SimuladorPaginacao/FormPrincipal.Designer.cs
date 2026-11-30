@@ -93,12 +93,12 @@ partial class FormPrincipal
         lblQuadros.Location = new Point(16, 84);
         lblQuadros.Name = "lblQuadros";
         lblQuadros.TabIndex = 2;
-        lblQuadros.Text = "Quadros (1 a 7):";
+        lblQuadros.Text = "Quadros (1 a 10):";
         //
         // nudQuadros
         //
         nudQuadros.Location = new Point(16, 108);
-        nudQuadros.Maximum = new decimal(new int[] { 7, 0, 0, 0 });
+        nudQuadros.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
         nudQuadros.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
         nudQuadros.Name = "nudQuadros";
         nudQuadros.Size = new Size(100, 23);
@@ -146,7 +146,7 @@ partial class FormPrincipal
         //
         lblResumo.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
         lblResumo.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point);
-        lblResumo.Location = new Point(16, 188);
+        lblResumo.Location = new Point(16, 148);
         lblResumo.Name = "lblResumo";
         lblResumo.Size = new Size(868, 28);
         lblResumo.TabIndex = 8;
@@ -172,10 +172,10 @@ partial class FormPrincipal
         tabControl.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         tabControl.Controls.Add(tabPassos);
         tabControl.Controls.Add(tabComparacao);
-        tabControl.Location = new Point(16, 224);
+        tabControl.Location = new Point(16, 186);
         tabControl.Name = "tabControl";
         tabControl.SelectedIndex = 0;
-        tabControl.Size = new Size(868, 360);
+        tabControl.Size = new Size(868, 458);
         tabControl.TabIndex = 9;
         //
         // tabPassos
@@ -192,7 +192,7 @@ partial class FormPrincipal
         tabPassos.Location = new Point(4, 24);
         tabPassos.Name = "tabPassos";
         tabPassos.Padding = new Padding(3);
-        tabPassos.Size = new Size(860, 332);
+        tabPassos.Size = new Size(860, 430);
         tabPassos.TabIndex = 0;
         tabPassos.Text = "Passo a passo";
         tabPassos.UseVisualStyleBackColor = true;
@@ -287,7 +287,7 @@ partial class FormPrincipal
         dgvPassos.BackgroundColor = Color.White;
         estiloCabecalho.Alignment = DataGridViewContentAlignment.MiddleCenter;
         dgvPassos.ColumnHeadersDefaultCellStyle = estiloCabecalho;
-        dgvPassos.ColumnHeadersHeight = 26;
+        dgvPassos.ColumnHeadersHeight = 24;
         dgvPassos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
         estiloCelulas.Alignment = DataGridViewContentAlignment.MiddleCenter;
         dgvPassos.DefaultCellStyle = estiloCelulas;
@@ -297,8 +297,8 @@ partial class FormPrincipal
         dgvPassos.ReadOnly = true;
         dgvPassos.RowHeadersWidth = 130;
         dgvPassos.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
-        dgvPassos.RowTemplate.Height = 26;
-        dgvPassos.Size = new Size(844, 246);
+        dgvPassos.RowTemplate.Height = 22;
+        dgvPassos.Size = new Size(844, 344);
         dgvPassos.TabIndex = 8;
         dgvPassos.TabStop = false;
         dgvPassos.SelectionChanged += dgvPassos_SelectionChanged;
@@ -312,7 +312,7 @@ partial class FormPrincipal
         tabComparacao.Location = new Point(4, 24);
         tabComparacao.Name = "tabComparacao";
         tabComparacao.Padding = new Padding(3);
-        tabComparacao.Size = new Size(860, 332);
+        tabComparacao.Size = new Size(860, 430);
         tabComparacao.TabIndex = 1;
         tabComparacao.Text = "Comparação";
         tabComparacao.UseVisualStyleBackColor = true;
@@ -375,7 +375,7 @@ partial class FormPrincipal
         AcceptButton = btnSimular;
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(900, 600);
+        ClientSize = new Size(900, 660);
         Controls.Add(tabControl);
         Controls.Add(pnlExemplos);
         Controls.Add(lblExemplosTitulo);

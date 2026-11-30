@@ -25,6 +25,7 @@ public partial class FormPrincipal : Form
         // Limites vêm do leitor, para a regra existir em um lugar só.
         nudQuadros.Minimum = LeitorEntrada.MinQuadros;
         nudQuadros.Maximum = LeitorEntrada.MaxQuadros;
+        lblQuadros.Text = $"Quadros ({LeitorEntrada.MinQuadros} a {LeitorEntrada.MaxQuadros}):";
 
         // A lista mostra o Nome de cada algoritmo ("FIFO", "LRU", "Ótimo").
         cboAlgoritmo.DisplayMember = nameof(IAlgoritmoSubstituicao.Nome);
@@ -57,8 +58,11 @@ public partial class FormPrincipal : Form
         {
             resultadoAtual = null;
             reprodutor = null;
+            // Erro e resumo ocupam o mesmo lugar na tela: só um aparece por vez.
             lblResumo.Text = "";
+            lblResumo.Visible = false;
             lblErros.Text = string.Join(Environment.NewLine, entrada.Erros);
+            lblErros.Visible = true;
             LimparComparacao();
             MontarTabela();
             Atualizar();
@@ -69,9 +73,12 @@ public partial class FormPrincipal : Form
         resultadoAtual = algoritmo.Simular(entrada.Referencias, entrada.NumeroQuadros);
         reprodutor = new ReprodutorPassos(resultadoAtual.Passos.Count);
 
+        // Erro e resumo ocupam o mesmo lugar na tela: só um aparece por vez.
         lblErros.Text = "";
+        lblErros.Visible = false;
         lblResumo.Text = $"{algoritmo.Nome}: {resultadoAtual.TotalFaltas} faltas e " +
                          $"{resultadoAtual.TotalAcertos} acertos em {entrada.Referencias.Count} referências.";
+        lblResumo.Visible = true;
 
         // A comparação roda os três algoritmos com a mesma entrada, qualquer que seja o escolhido.
         PreencherComparacao(

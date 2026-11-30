@@ -38,7 +38,7 @@ public class PropriedadesTests
         for (int i = 0; i < 200; i++)
         {
             int tamanho = aleatorio.Next(1, 41);
-            lista.Add(Enumerable.Range(0, tamanho).Select(_ => aleatorio.Next(0, 10)).ToArray());
+            lista.Add(Enumerable.Range(0, tamanho).Select(_ => aleatorio.Next(0, 15)).ToArray());
         }
         return lista;
     }
@@ -76,7 +76,7 @@ public class PropriedadesTests
     public void Otimo_nunca_tem_mais_faltas_que_FIFO_e_LRU()
     {
         foreach (var refs in Sequencias())
-            for (int q = 1; q <= 7; q++)
+            for (int q = 1; q <= 10; q++)
             {
                 int otimo = Faltas(new Otimo(), refs, q);
                 int fifo = Faltas(new Fifo(), refs, q);
@@ -106,7 +106,7 @@ public class PropriedadesTests
         foreach (var refs in Sequencias())
         {
             int anterior = int.MaxValue;
-            for (int q = 1; q <= 7; q++)
+            for (int q = 1; q <= 10; q++)
             {
                 int faltas = Faltas(algoritmo, refs, q);
                 Assert.True(faltas <= anterior, $"{Descrever(refs, q)}: {faltas} faltas > {anterior} com um quadro a menos");
@@ -123,7 +123,7 @@ public class PropriedadesTests
     {
         var algoritmo = Criar(nome);
         foreach (var refs in Sequencias())
-            for (int q = 1; q <= 7; q++)
+            for (int q = 1; q <= 10; q++)
             {
                 var resultado = algoritmo.Simular(refs, q);
                 string onde = Descrever(refs, q);
@@ -141,7 +141,7 @@ public class PropriedadesTests
     {
         var algoritmo = Criar(nome);
         foreach (var refs in Sequencias())
-            for (int q = 1; q <= 7; q++)
+            for (int q = 1; q <= 10; q++)
                 foreach (var passo in algoritmo.Simular(refs, q).Passos)
                 {
                     var presentes = passo.Quadros.Where(p => p.HasValue).Select(p => p!.Value).ToList();
@@ -158,7 +158,7 @@ public class PropriedadesTests
     {
         var algoritmo = Criar(nome);
         foreach (var refs in Sequencias())
-            for (int q = 1; q <= 7; q++)
+            for (int q = 1; q <= 10; q++)
                 foreach (var passo in algoritmo.Simular(refs, q).Passos)
                     Assert.True(passo.Quadros.Contains(passo.Referencia), Descrever(refs, q));
     }
@@ -169,7 +169,7 @@ public class PropriedadesTests
     {
         var algoritmo = Criar(nome);
         foreach (var refs in Sequencias())
-            for (int q = 1; q <= 7; q++)
+            for (int q = 1; q <= 10; q++)
             {
                 IReadOnlyList<int?> antes = new int?[q];  // memória começa vazia
                 string onde = Descrever(refs, q);
@@ -198,7 +198,7 @@ public class PropriedadesTests
     {
         var algoritmo = Criar(nome);
         foreach (var refs in Sequencias())
-            for (int q = 1; q <= 7; q++)
+            for (int q = 1; q <= 10; q++)
                 Assert.True(Faltas(algoritmo, refs, q) >= refs.Distinct().Count(), Descrever(refs, q));
     }
 
@@ -208,7 +208,7 @@ public class PropriedadesTests
     {
         var algoritmo = Criar(nome);
         foreach (var refs in Sequencias())
-            for (int q = 1; q <= 7; q++)
+            for (int q = 1; q <= 10; q++)
             {
                 int distintas = refs.Distinct().Count();
                 if (q >= distintas)
