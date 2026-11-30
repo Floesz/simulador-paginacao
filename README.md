@@ -20,8 +20,8 @@ Na janela, clique num dos **Exemplos prontos** (por exemplo "Belady (4 quadros)"
 
 | Controle | O que faz |
 |---|---|
-| Referências | páginas separadas por vírgula, ponto e vírgula ou espaço (inteiros de 0 a 99, até 50) |
-| Quadros | de 1 a 7 |
+| Referências | páginas separadas por vírgula, ponto e vírgula ou espaço (inteiros de 0 a 999, até 100) |
+| Quadros | de 1 a 10 |
 | Algoritmo | FIFO, LRU ou Ótimo (vale para o resumo e o passo a passo) |
 | Simular | valida a entrada, simula e prepara o passo a passo e a comparação |
 | Exemplos prontos | preenchem a entrada e já simulam |
@@ -30,6 +30,28 @@ Na janela, clique num dos **Exemplos prontos** (por exemplo "Belady (4 quadros)"
 **Aba "Passo a passo":** uma coluna por referência e as linhas Referência, Quadro 1..N, Resultado e Expulsa. Vermelho indica falta e verde indica acerto. Os contadores mostram faltas, acertos e taxa de faltas até o passo atual.
 
 **Aba "Comparação":** roda os três algoritmos com a mesma entrada. A tabela destaca em negrito o menor número de faltas, e o gráfico de barras mostra as faltas de cada um (eixo de 0 até o total de referências).
+
+## Atendimento ao edital (Projeto A3, Tema 3)
+
+| Requisito obrigatório | Onde está |
+|---|---|
+| Código próprio, em linguagem adequada | C# (.NET 8), em `SimuladorPaginacao/` |
+| Interface para o usuário interagir | Windows Forms (`FormPrincipal`) |
+| Algoritmo ou mecanismo central | FIFO, LRU e Ótimo, em `Algoritmos/` |
+| Entrada e resultados verificáveis | referências e quadros digitados (ou exemplos prontos); resultados conferidos pelos testes |
+| Resultados compreensíveis | tabela passo a passo colorida, tabela de comparação e gráfico de barras |
+| Executável durante a apresentação | `dotnet run`, ou o executável autocontido (veja "Publicar o executável autocontido") |
+| Exemplos de testes | 153 testes xUnit e três exemplos prontos na própria tela |
+| Explicação técnica | seções "Decisões de projeto" e "Arquitetura" deste README |
+
+| Funcionalidade sugerida para o Tema 3 | Onde está |
+|---|---|
+| Cadastro da sequência de referências | campo "Referências" |
+| Quantidade de quadros | campo "Quadros" (de 1 a 10) |
+| Estado da memória a cada acesso | aba "Passo a passo" |
+| Identificação de page faults | células vermelhas, linha "Resultado" e contadores |
+| FIFO e LRU; Ótimo como referência | `Fifo`, `Lru` e `Otimo` |
+| Comparação de page faults entre os algoritmos | aba "Comparação" (tabela e gráfico) |
 
 ## Conceitos rápidos
 
@@ -58,7 +80,7 @@ Na sequência de Belady, o FIFO piora de 9 para 10 faltas ao ganhar um quadro, e
 - **FIFO:** um acerto não altera a ordem de saída.
 - **LRU:** um acerto atualiza o instante de último uso.
 - **Ótimo:** página que nunca mais será usada vale "infinito"; em empate, sai a do quadro de menor índice.
-- Limites da **entrada** (não dos algoritmos): 1 a 7 quadros, páginas de 0 a 99, até 50 referências.
+- Limites da **entrada** (não dos algoritmos): 1 a 10 quadros, páginas de 0 a 999, até 100 referências.
 - Os algoritmos **não conhecem a interface**: devolvem uma lista de passos, e a tela só os reproduz.
 - A aplicação não usa bibliotecas de terceiros (só os pacotes de teste).
 
@@ -91,13 +113,13 @@ Cada algoritmo implementa `IAlgoritmoSubstituicao.Simular(refs, nQuadros)` e dev
 dotnet test
 ```
 
-152 testes xUnit:
+153 testes xUnit:
 
 | Área | Testes |
 |---|---|
 | FIFO, LRU, Ótimo (exemplos, bordas, desempate) | 15 + 15 + 17 |
-| Propriedades da teoria, em 205 sequências com semente fixa (Ótimo nunca pior, Belady, invariantes dos passos) | 25 |
-| Leitura e validação da entrada | 35 |
+| Propriedades da teoria, em 205 sequências com semente fixa e de 1 a 10 quadros (Ótimo nunca pior, Belady, invariantes dos passos) | 25 |
+| Leitura e validação da entrada | 36 |
 | Resultado, comparação, escala do gráfico, reprodução, exemplos | 10 + 9 + 9 + 10 + 7 |
 
 ## Publicar o executável autocontido
